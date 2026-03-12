@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIA Pro | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <i data-lucide="zap"></i>
+            <span>ZIA Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li><a href="#"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+            <li><a href="#"><i data-lucide="image"></i> Media</a></li>
+            <li><a href="#"><i data-lucide="file-text"></i> Blog Management</a></li>
+            <li><a href="#"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+        <div style="margin-top: auto;">
+            <a href="../index.html" class="nav-links" style="text-decoration: none; opacity: 0.6; display: flex; align-items: center; gap: 10px;">
+                <i data-lucide="log-out"></i> Main Site
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div class="welcome">
+                <h1>Welcome back, Admin</h1>
+                <p>Responsive 3-column Dashboard Overview</p>
+            </div>
+            <div class="user-actions">
+                <div class="glass" style="padding: 10px 20px; border-radius: 12px; display: flex; align-items: center; gap: 15px;">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search..." style="background: none; border: none; color: white; outline: none;">
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Media Management -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Media Management</span>
+                    <i data-lucide="more-horizontal"></i>
+                </div>
+                <div class="media-manager">
+                    <i data-lucide="upload-cloud" style="font-size: 2rem; margin-bottom: 10px; opacity: 0.5;"></i>
+                    <p>Drag & drop media for SEO and performance analysis</p>
+                    <span style="font-size: 0.8rem; opacity: 0.4; margin-top: 10px;">Recent media files available below</span>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <div class="blog-item-img"></div>
+                    <div class="blog-item-img"></div>
+                    <div class="blog-item-img"></div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Performance & SEO Analytics</span>
+                </div>
+                <div class="analytics-chart">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Blog Management -->
+            <div class="card">
+                <div class="card-title">
+                    <span>Blog Management</span>
+                    <i data-lucide="more-horizontal"></i>
+                </div>
+                <div class="blog-list">
+                    <div class="blog-item">
+                        <div class="blog-item-img"></div>
+                        <div class="blog-item-info">
+                            <h4>Exploring Future AI Trends</h4>
+                            <span>Alex K. • Published</span>
+                        </div>
+                        <i data-lucide="edit-3" style="width: 18px; margin-left: auto;"></i>
+                        <i data-lucide="trash-2" style="width: 18px; color: #f43f5e;"></i>
+                    </div>
+                    <div class="blog-item">
+                        <div class="blog-item-img"></div>
+                        <div class="blog-item-info">
+                            <h4>Modern UI/UX Best Practices</h4>
+                            <span>Sarah L. • Draft</span>
+                        </div>
+                        <i data-lucide="edit-3" style="width: 18px; margin-left: auto;"></i>
+                        <i data-lucide="trash-2" style="width: 18px; color: #f43f5e;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Section -->
+            <div class="ai-tool-grid">
+                <!-- AI Logo Gen -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>AI Logo Generator</span>
+                    </div>
+                    <div class="ai-generator-box">
+                        <label style="font-size: 0.9rem; opacity: 0.7;">Prompt</label>
+                        <textarea class="ai-input" rows="3">A modern, minimalist vector logo for a tech startup...</textarea>
+                        
+                        <div class="logo-presets">
+                            <div class="logo-preset"><i data-lucide="zap"></i></div>
+                            <div class="logo-preset"><i data-lucide="shield"></i></div>
+                            <div class="logo-preset"><i data-lucide="box"></i></div>
+                            <div class="logo-preset"><i data-lucide="camera"></i></div>
+                        </div>
+
+                        <button class="ai-btn" id="generateLogo">Generate with AI</button>
+                    </div>
+                </div>
+
+                <!-- AI Article Helper -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>AI Article Assistant</span>
+                    </div>
+                    <div class="ai-generator-box">
+                        <label style="font-size: 0.9rem; opacity: 0.7;">Article Topic</label>
+                        <input type="text" class="ai-input" placeholder="Enter topic here...">
+                        
+                        <div id="aiOutcome" style="padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; font-size: 0.9rem; min-height: 100px; opacity: 0.6;">
+                            AI generated outline will appear here...
+                        </div>
+
+                        <button class="ai-btn" style="background: var(--secondary);" id="assistArticle">Generate Draft</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
